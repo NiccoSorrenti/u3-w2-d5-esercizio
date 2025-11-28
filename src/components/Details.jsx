@@ -22,7 +22,6 @@ const Details = function () {
     )
       .then((res) => res.json())
       .then((data) => {
-        // Filter every 24 hours (API gives 3h interval, 8 entries per day)
         const daily = data.list.filter((_, i) => i % 8 === 0);
         setForecast(daily);
       });
